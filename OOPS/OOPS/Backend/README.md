@@ -38,3 +38,30 @@ class Main{
         en.setBalance(-1000);
     }
 }
+
+--------------------------------------------------
+Polymorphism :- 
+----------------
+What is polymorphism? 
+poly -> many
+morphism -> forms
+
+-> many forms ->
+A -> public void add(int a, int b){a + b}
+void add(int a, int b){a + b}
+B is a A{
+    //inherited method -> add -> override -> runtime polymorphism
+        
+    public void mul(int a, int b){a * b};
+
+}
+B.add(4,5);
+
+public private> protected > default > 
+
+how to achieve polymorphism? 
+types of polymorphism :- 
+compile time polymorphism or static polymorphism -> overloading
+runtime polymorphism or dynamic polymorphism -> overriding
+Dynamic method dispatch(DMD) -> 
+Upcasting
