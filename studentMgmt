@@ -1,0 +1,164 @@
+package com.listInterface;
+
+import java.util.*;
+
+public class StudentManagement {
+
+	static List<Student> stuList = new ArrayList<>();
+	static Scanner sc = new Scanner(System.in);
+	
+	public static void addStudent() {
+		System.out.println("adding...");
+		System.out.print("enter id : ");
+		int id = sc.nextInt();
+		System.out.print("enter name : ");
+		String name = sc.next();
+		System.out.print("enter age : ");
+		int age = sc.nextInt();
+		System.out.print("enter gender : ");
+		String gender = sc.next();
+		
+		stuList.add(new Student(id, name, age, gender));
+		System.out.println("Student has been added to the list...");
+	}
+
+	public static void updateStudent() {
+		System.out.println("updating...");
+		if(stuList.isEmpty()) {
+			System.out.println("no students are available");
+			return;
+		}
+		int id = sc.nextInt();
+		for(Student stu : stuList) {
+			if(stu.getId() == id) {
+				System.out.println("update name");
+				stu.setName(sc.next());
+				System.out.println("update age");
+				stu.setAge(sc.nextInt());
+				System.out.println("update gender");
+				stu.setName(sc.next());
+				System.out.println("done updated");
+				return;
+			}
+		}
+		System.out.println("student not available");
+	}
+	
+	public static void deleteStudent() {
+		System.out.println("deleting...");
+		if(stuList.isEmpty()) {
+			System.out.println("no students are available");
+			return;
+		}
+		int id = sc.nextInt();
+		for(int i = 0; i < stuList.size(); i++) {
+			if(stuList.get(i).getId() == id) {
+				stuList.remove(i);
+				System.out.println("student has been removed successfully");
+			}
+		}
+		
+	}
+	
+	public static void getAllStudents() {
+		System.out.println("fetching students...");
+		if(stuList.isEmpty()) {
+			System.out.println("no students are available");
+			return;
+		}
+		for(Student stu : stuList) {
+			System.out.println(stu);
+		}
+	}
+	
+	public static void getStudentById() {
+		System.out.println("fetching by id...");
+		if(stuList.isEmpty()) {
+			System.out.println("no students are available");
+			return;
+		}
+		int id = sc.nextInt();
+		for(Student stu : stuList) {
+			if(id == stu.getId()) {
+				System.out.println(stu);
+				return;
+			}
+		}
+		System.out.println("student not found");
+	}
+	
+	public static void searchStudents() {
+		System.out.println("searching by name...");
+		if(stuList.isEmpty()) {
+			System.out.println("no students are available");
+			return;
+		}
+		String searchValue = sc.next();
+		for(Student stu : stuList) {
+			if(stu.getName().equalsIgnoreCase(searchValue)) {
+				System.out.println(stu);
+			}
+		}
+		
+	}
+	
+	public static void filterByGender() {
+		System.out.println("filtering by gender...");
+		if(stuList.isEmpty()) {
+			System.out.println("no students are available");
+			return;
+		}
+		String selectGender = sc.next();
+		for(Student stu : stuList) {
+			if(stu.getGender().equalsIgnoreCase(selectGender)) {
+				System.out.println(stu);
+			}
+		}
+		
+	}
+	
+	public static void sortByAge() {
+		System.out.println("sprting by age...");
+		if(stuList.isEmpty()) {
+			System.out.println("no students are available");
+			return;
+		}
+		stuList.sort((s1, s2) -> s1.getAge() - s2.getAge());
+		System.out.println(stuList);
+		
+	}
+
+	public static void main(String[] args) {
+
+		int selection;
+		do {
+			System.err.println("*******Student Management System*******");
+			System.out.println("1. Add Student");
+			System.out.println("2. Update Student");
+			System.out.println("3. Delete Student");
+			System.out.println("4. Get all Students");
+			System.out.println("5. Get Student by Id");
+			System.out.println("6. Search Student by Name...");
+			System.out.println("7. Filter Student by gender");
+			System.out.println("8. Sort Student by Age");
+			System.out.println("0. Exit");
+
+			selection = sc.nextInt();
+			switch (selection) {
+			case 1 -> addStudent();
+			case 2 -> updateStudent();
+			case 3 -> deleteStudent();
+			case 4 -> getAllStudents();
+			case 5 -> getStudentById();
+			case 6 -> searchStudents();
+			case 7 -> filterByGender();
+			case 8 -> sortByAge();
+			case 0 -> System.out.println("exit");
+			default -> System.out.println("Invalid selection");
+			}
+
+		} while (selection != 0);
+
+	}
+
+}
